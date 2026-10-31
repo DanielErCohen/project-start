@@ -12,7 +12,7 @@ Distilled from building a live consumer app, a B2B tool I later stopped and a mo
 Start a project from <path>/project-start/START.md
 ```
 
-Needs git 2.28 or later, and Git Bash on Windows. On an existing repo the installer never overwrites: it writes `<file>.project-start` beside yours to merge. START.md is for Claude Code only.
+Needs git 2.28 or later, Claude Code 2.1.295 or later and, on Windows, Git Bash. The guard's `onFailure: "block"` setting needs that Claude Code version ([hooks reference](https://code.claude.com/docs/en/hooks)); on an older one a crash of the guard lets the call through. Check with `claude --version`. On an existing repo the installer never overwrites: it writes `<file>.project-start` beside yours to merge. START.md is for Claude Code only.
 
 **In the Claude app, no terminal.** Paste this into a new chat. It interviews and challenges you, then returns `brief.md`, `owner.md` and, for personal data, a privacy block. Keep them in a Claude Project's files or a notes or docs app; the Claude Code path installs the rest later.
 
@@ -37,7 +37,7 @@ sh tools/verify.sh --target ~/my-project
 ## What you get
 
 - `CLAUDE.md` under 60 lines, and a `project/` folder: brief, plan, decisions, owner list, working agreement (decision rights, merge mode, models) and glossary.
-- Permissions in `.claude/settings.json`, and one tested guard hook against force pushes, destructive resets and env-file edits.
+- Permissions in `.claude/settings.json` (denies for env files, private folders and the credential folders `~/.ssh`, `~/.aws`, `~/.config/gh`, `~/.gnupg`, `~/.kube`), and one tested guard hook against force pushes, destructive resets and env-file edits.
 - With `--code`: a local check script, testing, comment and git rules for your mode, and an engineering-docs rule.
 - [PRINCIPLES.md](PRINCIPLES.md) holds the reasoning and sources; [LEARNINGS.md](LEARNINGS.md) maps each failure to the file that holds its rule.
 

@@ -127,6 +127,10 @@ MODEFILE=$TARGET/project/.mode
 PREVMODE=""
 [ -f "$MODEFILE" ] && PREVMODE=$(tr -d '\r' <"$MODEFILE" | head -n 1 | tr -d ' ')
 if [ -n "$PREVMODE" ]; then
+  case $PREVMODE in
+    solo | orchestrator | human-review | issues-only) ;;
+    *) die "project/.mode holds an unknown mode; edit it to solo, orchestrator, human-review or issues-only" ;;
+  esac
   if [ -n "$MODE" ] && [ "$MODE" != "$PREVMODE" ]; then
     die "this project is in mode $PREVMODE (project/.mode), and --mode $MODE was given; change the mode by hand: set the mode line in project/working-agreement.md and the text in project/.mode, set ALLOW_DEFAULT_BRANCH_PUSH in .claude/hooks/guard.sh (1 for solo, 0 for the others), and replace .claude/rules/git.md with git-solo.md (solo) or git-review.md (the others) from modules/code/files/.claude/rules/. Or run again without --mode to keep $PREVMODE."
   fi

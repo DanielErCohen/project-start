@@ -14,7 +14,7 @@ Failures that produced a rule, and the installed file that holds each rule. A ru
 | A bar moved after the result came in. | core/files/project/brief.md |
 | Every roadmap item looked equally certain. | core/files/project/plan.md |
 | A failed kill line was followed by a new metric. | modules/experiments/files/project/experiments.md |
-| A kill test was scheduled with data that could not be joined. | modules/experiments/files/project/experiments.md |
+| A test with a kill line was scheduled on data that could not be joined. | modules/experiments/files/project/experiments.md |
 | "Shipped" was reported as "adopted". | core/files/CLAUDE.md |
 | A rule in `CLAUDE.md` was skipped. | core/files/CLAUDE.md, core/files/.claude/settings.json, core/files/.claude/hooks/guard.sh |
 | Instruction files grew and adherence fell. | core/files/CLAUDE.md |

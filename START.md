@@ -4,7 +4,7 @@ For the agent that was told to start a project from this folder. Read it fully, 
 
 ## Three duties
 
-1. **Challenge what you received.** That includes this template. Check each file against the project, and drop what does not fit. Model names, commands and tools here are dated October 2026: confirm them on this machine (`claude --version`, a dry run) before writing any into the project.
+1. **Challenge what you received.** That includes this template. Check each file against the project, and drop what does not fit. Model names, commands and tools here are dated October 2026: confirm them on this machine (`claude --version`, which must show 2.1.295 or later for the guard's `onFailure` setting; a dry run) before writing any into the project.
 2. **Customize it with the owner.** Recon first, skip every question a file answers, then ask one at a time, each with a default and its reason in one clause. List the defaults you took.
 3. **Challenge the owner** on product, stack, scope, money and privacy where they apply: your assessment as a fact, the strongest counter, one recommendation. The heuristics sit inline in [QUESTIONS.md](QUESTIONS.md).
 

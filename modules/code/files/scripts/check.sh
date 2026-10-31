@@ -70,9 +70,11 @@ if git diff $range --name-only | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.(
   echo "FAIL secrets: an env file is in the diff." >&2
   exit 1
 fi
+# The match is counted and never printed: a key echoed into a CI log is a second copy of it.
 # shellcheck disable=SC2086
-if git diff $range | grep -E '^\+' | grep -E 'sk-[A-Za-z0-9_-]{20,}|sk_(live|test)_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
-  echo "FAIL secrets: a key-shaped string is in the diff." >&2
+keys=$(git diff $range | grep -E '^\+' | grep -cE 'sk-[A-Za-z0-9_-]{20,}|sk_(live|test)_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----' || true)
+if [ "$keys" -gt 0 ]; then
+  echo "FAIL secrets: $keys added line(s) in the diff look like a key. Find them with: git diff $range" >&2
   exit 1
 fi
 echo "PASS secrets"

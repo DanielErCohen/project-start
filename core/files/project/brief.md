@@ -36,7 +36,7 @@ The definition every other file serves. Where another file disagrees, this one w
 
 ## Kill lines
 
-*The few measures that decide whether the project continues. Write them from the need they serve, never from a past best score. Check that the data for each measure exists before the test starts: a measure that cannot be read is "not measured", which never counts as passing. A failed line triggers one of three decisions, stop, pivot or rescope. It never triggers a new metric.*
+*The few measures that decide whether the project continues. Write each measure from the need it serves. Check that its data exists before the test starts: a measure that cannot be read is "not measured" and does not count as passing. A failed line triggers one of three decisions: stop, pivot or rescope.*
 
 | Measure | Threshold | Source | Read date | If it passes | If it fails |
 |---|---|---|---|---|---|
