@@ -29,10 +29,13 @@ From the project-start folder:
 
 ```text
 sh tools/install.sh --target ~/my-project --mode solo --code --modules privacy
-sh tools/verify.sh --target ~/my-project
 ```
 
-`--mode` is `solo` (default), `orchestrator`, `human-review` or `issues-only`. Fill every `{{TOKEN}}` and `> ADAPT:` passage.
+`--mode` is `solo` (default), `orchestrator`, `human-review` or `issues-only`. Fill every `{{TOKEN}}` and `> ADAPT:` passage, then check the install:
+
+```text
+sh tools/verify.sh --target ~/my-project
+```
 
 ## What you get
 
