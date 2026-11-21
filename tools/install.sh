@@ -138,8 +138,7 @@ if [ -n "$PREVMODE" ]; then
 fi
 [ -n "$MODE" ] || MODE=solo
 
-TMP=${TMPDIR:-/tmp}/ps-install.$$
-mkdir -p "$TMP" || die "cannot create a temp folder"
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/ps-install.XXXXXX") || die "cannot create a temp folder"
 trap 'rm -rf "$TMP"' EXIT
 trap 'exit 130' INT TERM
 
@@ -243,6 +242,18 @@ mkdir -p "$TARGET/project"
 cp "$TMP/all" "$PREV"
 TOTAL=$(wc -l <"$TMP/all" | tr -d ' ')
 
+# Append lines are applied once per module: only for modules that project/.modules did not list before this run,
+# so a line the owner has since rewritten is not put back.
+NEWMODS=""
+OLDMODS=""
+for m in $MODLIST; do
+  if [ -f "$TARGET/project/.modules" ] && tr -d '\r' <"$TARGET/project/.modules" | grep -qxF -- "$m"; then
+    OLDMODS="$OLDMODS $m"
+  else
+    NEWMODS="$NEWMODS $m"
+  fi
+done
+
 # Record the modules, across runs, for verify.sh.
 {
   [ -f "$TARGET/project/.modules" ] && tr -d '\r' <"$TARGET/project/.modules"
@@ -338,7 +349,7 @@ if [ -n "$MODLIST" ]; then
   PRESENT=0
   NOFILE=0
   : >"$TMP/manual"
-  for m in $MODLIST; do
+  for m in $NEWMODS; do
     mf=$ROOT/modules/$m/MODULE.md
     if [ ! -f "$mf" ]; then
       printf '(no MODULE.md found for %s)\n' "$m" >>"$TMP/manual"
@@ -380,6 +391,9 @@ if [ -n "$MODLIST" ]; then
     fi
   done
   printf '\nModule lines: %s appended, %s already present, %s not applied.\n' "$ADDED" "$PRESENT" "$NOFILE"
+  if [ -n "$OLDMODS" ]; then
+    printf 'Modules installed on an earlier run, their lines left as you have them:%s\n' "$OLDMODS"
+  fi
   if [ -s "$TMP/manual" ]; then
     printf '\nManual steps (do these by hand):\n'
     cat "$TMP/manual"

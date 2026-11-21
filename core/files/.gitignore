@@ -10,5 +10,8 @@
 # Anything that must sit locally and never be committed (client files, exports, scratch data)
 private/
 
+# Python bytecode caches
+__pycache__/
+
 # OS files
 .DS_Store

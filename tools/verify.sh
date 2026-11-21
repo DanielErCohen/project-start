@@ -45,8 +45,7 @@ TARGET=$(cd "$TARGET" && pwd) || die "cannot enter $TARGET"
 cd "$TARGET" || die "cannot enter $TARGET"
 [ -f project/.installed ] || die "project/.installed is missing: run tools/install.sh first"
 
-TMP=${TMPDIR:-/tmp}/ps-verify.$$
-mkdir -p "$TMP" || die "cannot create a temp folder"
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/ps-verify.XXXXXX") || die "cannot create a temp folder"
 trap 'rm -rf "$TMP"' EXIT
 trap 'exit 130' INT TERM
 

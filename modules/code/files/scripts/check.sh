@@ -37,12 +37,13 @@ step() {
 }
 
 # Ends the run: a gate with no command filled in has checked nothing and must not say it passed.
+SECRETS_NOTE=""
 finish() {
   if [ "$ran" -eq 0 ]; then
     echo "No checks ran: fill the commands in scripts/check.sh" >&2
     exit 1
   fi
-  echo "All gates passed."
+  echo "All gates passed.$SECRETS_NOTE"
   exit 0
 }
 
@@ -57,6 +58,7 @@ step build "${BUILD_CMD:-}"
 # tree (every tracked file), else the local default branch.
 if ! git rev-parse --verify --quiet HEAD >/dev/null; then
   echo "SKIP secrets (no commit yet)"
+  SECRETS_NOTE=" The secrets check was skipped: there is no commit yet."
   finish
 elif git rev-parse --verify --quiet "origin/$DEFAULT_BRANCH" >/dev/null; then
   range="origin/$DEFAULT_BRANCH...HEAD"

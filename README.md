@@ -12,6 +12,8 @@ Distilled from building a live consumer app, a B2B tool I later stopped and a mo
 Start a project from <path>/project-start/START.md
 ```
 
+With GitHub's Download ZIP, unzip it and use that folder's path, which ends in `project-start-main`.
+
 Needs git 2.28 or later, Claude Code 2.1.295 or later and, on Windows, Git Bash. The guard's `onFailure: "block"` setting needs that Claude Code version ([hooks reference](https://code.claude.com/docs/en/hooks)); on an older one a crash of the guard lets the call through. Check with `claude --version`. On an existing repo the installer never overwrites: it writes `<file>.project-start` beside yours to merge. START.md is for Claude Code only.
 
 **In the Claude app, no terminal.** Paste this into a new chat. It interviews and challenges you, then returns `brief.md`, `owner.md` and, for personal data, a privacy block. Keep them in a Claude Project's files or a notes or docs app; the Claude Code path installs the rest later.
