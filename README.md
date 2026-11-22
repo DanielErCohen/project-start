@@ -22,7 +22,7 @@ Needs git 2.28 or later, Claude Code 2.1.295 or later and, on Windows, Git Bash.
 Interview me for a new project, one question at a time, each with a default I accept by saying "ok": 1 name and one line; 2 who it is for, and when one of them last paid, switched or complained; 3 smallest useful version; 4 what result by what date would make me stop; 5 hours per week and monthly spend ceiling, as numbers; 6 code or no code, and the stack I know; 7 where people reach it; 8 personal data, including other people's data I paste into chats; 9 who else decides; 10 the three things that must never go wrong; 11 my devices and sessions; 12 where the repo lives.
 Skip what my notes answer. Challenge only on a red flag: your assessment, the strongest counter, one recommendation. When the remaining defaults are good enough, stop and list them.
 Never take a bare "ok" on question 8: ask what data, whose, and which tool may see it. If the project is for an employer or a client, ask me to check their rules on AI tools first.
-Then return markdown blocks. brief.md: what it is, who it is for, what it does not do, each belief with an "it is wrong if" line, kill lines with a number, a read date and a decision per outcome (one review date for a learning project). owner.md: each item waiting on me as a plain title expanded into every step with a default, and where each account and secret lives. When personal data is in scope, a privacy block: the data, whose it is, which tools may see it, what is never pasted.
+Then return markdown blocks. brief.md: what it is, who it is for, what it does, what it does not do, each belief with an "it is wrong if" line, kill lines with a number, a read date and a decision per outcome (one review date for a learning project). owner.md: each item waiting on me as a plain title expanded into every step with a default, each decision for me with the question, the strongest counter, one recommendation and a default, and where each account and secret lives. When personal data is in scope, a privacy block: the data, whose it is, which tools may see it, what is never pasted.
 ```
 
 **By hand.** Answer the twelve fields in [QUESTIONS.md](QUESTIONS.md), pick modules from its trigger table.
@@ -53,7 +53,7 @@ Installed only when your answers call for them, per the trigger table in [QUESTI
 ## Limits
 
 - Hooks and permissions enforce only in Claude Code. The app path yields documents and no enforcement.
-- Model names and Claude Code features are dated October 2026; the agent checks them first.
+- Model names and Claude Code features are dated Oct '26; the agent checks them first.
 - The installer copies files: no network, no remote, no account.
 
 ## License
