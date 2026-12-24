@@ -23,7 +23,7 @@ Twelve fields every project answers, filled from recon, a pasted document, chat 
 - Why: sets the v1 line.
 - Default: one user type, one path from start to result, on the real target. Without code: one test run before a real one.
 - Challenge: list what a stranger needs on day one that v1 omits, then what v1 holds that the belief does not need; cut the second list.
-- Fills: `project/brief.md`, `project/plan.md`.
+- Fills: `project/brief.md`, `project/plan.md`, `docs/PRODUCT.md`.
 
 **4. What would make you stop**
 - Ask: What result, by what date, would make you stop or change direction?
@@ -58,7 +58,7 @@ Twelve fields every project answers, filled from recon, a pasted document, chat 
 - Why: sets the data position and what agents may read.
 - Default: "none, nothing of others pasted" only with no users and no clients. Otherwise none: ask, and never take a casual "ok" as a no.
 - Challenge: ask which decision each field supports and drop the rest. Health, children's, payment and diary-like data need a written position before the first user; ask whether v1 works with data on the user's device. Pasting client files sends them to a model vendor: approved vendor, minimum fields, the client's terms first.
-- Fills: `project/decisions.md`, `project/owner.md`, `.claude/settings.json`.
+- Fills: `project/decisions.md`, `project/owner.md`, `.claude/settings.json`, `docs/SECURITY.md`.
 
 **9. Who else decides**
 - Ask: Who else works on this or decides, and what may each decide? Does it sit inside a company with its own rules?
@@ -72,7 +72,7 @@ Twelve fields every project answers, filled from recon, a pasted document, chat 
 - Why: each becomes a check, guard or ask rule.
 - Default: lost or exposed data, leaked secrets, silent failure.
 - Challenge: more than three means none is the top; ask for the order. Put what can never be undone (deleting production data, sending to others, spending, publishing, dropping migrations) on the ask list.
-- Fills: `CLAUDE.md`, `project/brief.md`, `.claude/settings.json`.
+- Fills: `CLAUDE.md`, `project/brief.md`, `.claude/settings.json`, the hard stops in `docs/SECURITY.md`.
 
 **11. Devices and sessions**
 - Ask: Which machines and operating system do you use? Will sessions also run from a phone or the cloud, and may I create a private remote now? Should Claude run in auto mode inside the sandbox, or ask first?

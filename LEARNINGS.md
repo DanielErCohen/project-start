@@ -29,6 +29,10 @@ Failures that produced a rule, and the installed file that holds each rule. A ru
 | A branch cut before a fix merged failed on the bug the fix cured. | modules/code/files/.claude/rules/git-review.md |
 | An account was suspended after heavy automated git traffic. | modules/code/files/.claude/rules/git-solo.md, modules/code/files/.claude/rules/git-review.md |
 | Code-repo documents carried status and rotted. | modules/code/files/docs/README.md |
+| The owner was the only check of the running app. | modules/code/files/.claude/skills/verify/SKILL.md |
+| A change to docs only ran the whole gate. | modules/code/MODULE.md |
+| Principles lived where a cloud session could not see them. | modules/code/files/docs/SECURITY.md, modules/code/files/docs/PRODUCT.md, modules/code/files/docs/DESIGN.md |
+| The weekly usage allowance ran out before the machines did. | modules/sprints/files/.claude/skills/sprint/SKILL.md |
 | The same reviewer context found only what the author had seen. | modules/review/files/REVIEW.md |
 | Review rounds on minor points delayed every merge. | modules/review/files/REVIEW.md |
 | A high-risk change was reviewed once by the same model family. | modules/review/files/REVIEW.md |
