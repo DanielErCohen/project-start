@@ -27,7 +27,13 @@ The main session codes the lanes in turn. With review, cut each branch from `{{D
 
 Run lanes in parallel only when they share no file and no stored data, each as a subagent with `isolation: worktree` and `model: sonnet`, whose brief restates the must-hold rules.
 
-Per lane: gate, `/code-review` (on the unpushed commits in solo mode), merge per the merge mode or push in solo mode, update the status table. After the last merge run the full gate on `{{DEFAULT_BRANCH}}`, since a clean textual merge can still break behavior.
+Done means checked: each lane runs the `verify` skill (code module) before it reports done, and a lane that reached no device says "not checked on a device".
+
+Pace by weekly usage, because the plan's weekly allowance ran out before the machines did. Read the percent used and the percent of the week gone before starting a lane. While used is above gone, start no new lane and finish the ranked ones; the owner ranks them. Cloud sessions draw on the same allowance.
+
+A sprint whose lanes need no device can run as one Project in the Claude app's Code tab: give it the finish line and the cut-first list, and it starts the threads itself. Builds and device work stay in local sessions, where the settings and hooks apply.
+
+Per lane: gate, `verify`, `/code-review` (on the unpushed commits in solo mode), merge per the merge mode or push in solo mode, update the status table. After the last merge run the full gate on `{{DEFAULT_BRANCH}}`, since a clean textual merge can still break behavior.
 
 ## Close
 

@@ -6,3 +6,4 @@ Adds: `.claude/agents/qa-tester.md`, `.claude/skills/persona-test/SKILL.md`, `pr
 ## Manual
 - Add the tool that drives the target (browser or simulator) to `tools` in `qa-tester.md`.
 - Fill the persona cards in `project/personas.md` from real feedback or dated research.
+- With the code module, point step 2 of `.claude/skills/verify/SKILL.md` at the target the tester drives, so the walk of a changed flow and the `verify` skill are one run.
