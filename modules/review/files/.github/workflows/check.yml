@@ -12,7 +12,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Actions are pinned to a commit SHA, because a tag can be moved to other code. To update one, look up the
+      # new tag's commit (git ls-remote https://github.com/actions/checkout v4) and change the SHA and the comment.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       # > ADAPT: add the stack's setup step here (for example actions/setup-node or actions/setup-python), then delete this line.

@@ -52,6 +52,7 @@ Installed only when your answers call for them, per the trigger table in [QUESTI
 
 ## Limits
 
+- The guard stops git from printing an env file, key or credential it is given by name. A glob, a path built by the shell, another reader such as `awk` or `cp`, or a history read such as `git log -p` still prints them. Keep secrets out of git, and turn on the [sandbox](https://code.claude.com/docs/en/sandboxing) where a hard wall matters.
 - Hooks and permissions enforce only in Claude Code. The app path yields documents and no enforcement.
 - Model names and Claude Code features are dated Oct '26; the agent checks them first.
 - The installer copies files: no network, no remote, no account.
