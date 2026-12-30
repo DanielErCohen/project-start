@@ -8,8 +8,11 @@
 # to env files and generated files, and edits to a migration that already exists on the default branch. Exit 0 with a
 # PreToolUse "ask" JSON on stdout makes Claude Code ask the owner instead: the PROD_PATTERNS commands (deploys and
 # migration applies) and, when the default branch changes only by merge, pushes to or from it. A Read tool call gets only the
-# env-file check, so any .env* file other than the examples is blocked whatever its name. Other shell readers (awk, sed, cp)
-# are not covered; the Read deny rules in settings.json stay as a floor.
+# env-file check, so any .env* file other than the examples is blocked whatever its name. The git commands that print file
+# contents (diff, show, log, blame, grep, cat-file) are judged too: an env file, key or credential path is blocked, and so are
+# the flags that read or write files outside the repository (--no-index, --output, --contents, --ext-diff, --textconv).
+# Other shell readers (awk, sed, cp) are not covered, and neither are globs, a path built by the shell, or history reads
+# that name no file (`git log -p`), so a committed secret stays readable. The Read deny rules in settings.json stay as a floor.
 #
 # Input: the tool call as JSON on stdin. JSON is read with jq when present, else python3 (only if it runs), else a plain
 # sed extraction that decodes \" \\ \n \t only. Set GUARD_JSON_TOOL=jq|python3|sed to force one. Non-empty input with no
@@ -145,6 +148,56 @@ is_secret_env() {
   return 0
 }
 
+# Env files, keys and credential stores, matching the Read deny rules in settings.json.
+is_secret_path() {
+  is_secret_env "$1" && return 0
+  case "/$1" in
+    */.ssh | */.ssh/* | */.aws/* | */.config/gh/* | */.gnupg/* | */.kube/*) return 0 ;;
+    */.netrc | */.git-credentials | "/~/.npmrc" | "/$HOME/.npmrc") return 0 ;;
+    *.pem | */id_rsa | */id_ecdsa | */id_ed25519 | */private/*) return 0 ;;
+  esac
+  return 1
+}
+
+# A git command that prints file contents: judge its flags and every path, rev:path included. $1 subcommand, $2 the rest.
+check_git_read() {
+  # Commit messages and search strings are not paths. -S is one in diff, log and show; in blame it names a file.
+  # --format and --pretty take their value only after =.
+  skip_re='--(grep|author|committer)(=| +)|--(format|pretty)='
+  case $1 in diff | log | show) skip_re="$skip_re|-[SG] *" ;; esac
+  skip_pattern=0
+  [ "$1" = grep ] && skip_pattern=1
+  for w in $(printf '%s' "$2" |
+    sed -E "s/ ($skip_re)(\"[^\"]*\"|${sq}[^${sq}]*${sq}|[^ ]+)/ /g" |
+    tr -d "\"'" | tr '\\' '/'); do
+    case $w in
+      --no-index | --output | --output=* | --ext-d* | --textc*)
+        block "git $1 with ${w%%=*} reads or writes files past the guard. Ask the owner to run it." ;;
+      --cont*)
+        case $1 in blame | annotate) block "git $1 --contents prints any file. Ask the owner to run it." ;; esac ;;
+    esac
+    if [ "$1" = grep ]; then
+      # The first plain word of git grep is the search string, unless -e or -f already gave it.
+      case $w in
+        -e) skip_pattern=1; continue ;;
+        -f | --file) skip_pattern=0; continue ;;
+        -*) ;;
+        *[!0-9]*) if [ "$skip_pattern" = 1 ]; then skip_pattern=0; continue; fi ;;
+      esac
+    fi
+    v=$w
+    case $w in
+      --*=*) v=${w#*=} ;;
+      --*) continue ;;
+      -?*) v=${w#-?} ;;
+    esac
+    v=${v##*:}
+    if is_secret_path "$v"; then
+      block "git $1 would print $v, which holds secrets. Read .env.example instead; the owner sets real values."
+    fi
+  done
+}
+
 get_cwd() {
   c=$(json_get cwd)
   [ -n "$c" ] || c=.
@@ -269,7 +322,13 @@ check_bash() {
             if (q == "") {
               if (c == "\\") { buf = buf c substr($0, i + 1, 1); i++ }
               else if (c == "\"" || c == sq) { q = c; buf = buf c }
-              else if (c ~ /[;&|(){}]/) buf = buf "\n"
+              else if (c ~ /[;&|()]/) buf = buf "\n"
+              else if (c == "{" || c == "}") {
+                # A brace group stands alone; a brace inside a word (stash@{0}, @{u}) is part of the word.
+                p = (i == 1) ? " " : substr($0, i - 1, 1); x = (i == n) ? " " : substr($0, i + 1, 1)
+                if (p ~ /[ \t;&|()]/ && x ~ /[ \t;&|()]/) buf = buf "\n"
+                else buf = buf c
+              }
               else buf = buf c
             } else {
               if (c == "\\" && q == "\"") { buf = buf c substr($0, i + 1, 1); i++ }
@@ -293,7 +352,9 @@ check_bash() {
         }'
   )
 
-  GITPFX='^git( +-[Cc] +[^ ]+| +--[a-z-]+(=[^ ]+)?)* +'
+  # An option value may be quoted and hold spaces, as in git -C "My Project".
+  value="([^ \"']|\"[^\"]*\"|'[^']*')+"
+  GITPFX="^git( +-[Cc] +$value| +-[pP]| +--[a-z-]+(=$value)?)* +"
   RUNNER='((npx|bunx|pnpx|pnpm|npm|yarn|corepack|uvx)( +(exec|dlx|run|-y|--yes|--[a-z]+))* +)?'
 
   set -f
@@ -301,7 +362,7 @@ check_bash() {
     [ -z "$seg" ] && continue
 
     if printf '%s' "$seg" | grep -Eq "$GITPFX"'[a-z-]+'; then
-      gsub=$(printf '%s' "$seg" | sed -E "s/${GITPFX}([a-z-]+).*/\\3/")
+      gsub=$(printf '%s' "$seg" | sed -E "s/${GITPFX}([a-z-]+).*/\\5/")
       rest=$(printf '%s' "$seg" | sed -E "s/${GITPFX}[a-z-]+//")
       # The folder git acts on: the -C argument when given, else the session folder.
       target=$cwd
@@ -316,6 +377,12 @@ check_bash() {
       done
 
       case $gsub in
+        diff | show | log | blame | annotate | grep | cat-file | difftool | whatchanged | format-patch)
+          dir=$(printf '%s' "$target" | tr -d "\"'")
+          if is_secret_path "$dir/x"; then
+            block "git -C $dir works inside a folder that holds secrets. Ask the owner to run it."
+          fi
+          check_git_read "$gsub" "$rest" ;;
         push)
           rest=$(printf '%s' "$rest" | tr -d "\"'")
           if printf '%s' "$rest" | grep -Eq ' (--force|--force=[^ ]*|-[a-zA-Z]*f[a-zA-Z]*)( |$)| \+[^ ]'; then

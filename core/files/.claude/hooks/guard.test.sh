@@ -631,6 +631,50 @@ printf '{"cwd":".","tool_input":{"command":"git push -f"}}' | PATH="$stub:$PATH"
 got=$?
 if [ "$got" != 2 ]; then echo "FAIL (auto-detect with broken python3): expected 2, got $got"; fails=$((fails + 1)); fi
 
+# git commands that print file contents
+check 2 "$f" 'git diff --no-index /dev/null .env'
+check 2 "$f" 'git show HEAD:.env'
+check 2 "$f" 'git blame --contents .env'
+check 2 "$f" 'git blame --contents .env README.md'
+check 2 "$f" 'git diff --output=x'
+check 2 "$f" 'git diff --output=/tmp/x HEAD'
+check 2 "$f" 'git diff /dev/null ~/.ssh/id_ed25519'
+check 2 "$f" 'git diff --no-index /dev/null ~/.ssh/id_ed25519'
+check 2 "$f" 'git -C ../other show HEAD:config/.env.production'
+check 2 "$f" 'git show "HEAD:.env"'
+check 2 "$f" 'git show stash@{0}:.env'
+check 2 "$f" 'git show :0:.env'
+check 2 "$f" 'git log --all -p -- .env'
+check 2 "$f" 'git blame --cont .env README.md'
+check 2 "$f" 'git blame -S .env README.md'
+check 2 "$f" 'git blame --ignore-revs-file=.env README.md'
+check 2 "$f" 'git grep -f .env'
+check 2 "$f" 'git grep KEY -- .env'
+check 2 "$f" 'git cat-file -p HEAD:.env'
+check 2 "$f" 'git diff --ext-diff'
+check 2 "$f" 'git log --textconv -p'
+check 2 "$f" 'git diff /dev/null ~/.aws/credentials'
+check 2 "$f" '{ git diff /dev/null .env; }'
+check 0 "$f" 'git diff HEAD~1 -- src/a.txt'
+check 0 "$f" 'git show HEAD:.env.example'
+check 0 "$f" 'git log --oneline --grep .env'
+check 0 "$f" 'git log --grep="load .env first"'
+check 0 "$f" 'git log -S .env --oneline'
+check 0 "$f" 'git grep "\.env" -- src'
+check 0 "$f" 'git diff --no-ext-diff --stat'
+check 0 "$f" 'git diff --output-indicator-new=+'
+check 0 "$f" 'git log --format=%h -3'
+check 0 "$f" 'git show stash@{0}'
+check 0 "$f" "git diff -- . ':!.env'"
+check 2 "$f" 'git -C "/tmp/My Project" show HEAD:.env'
+check 2 "$f" "git -C '/tmp/My Project' diff /dev/null .env"
+check 2 "$f" 'git -C "/tmp/My Project" push -f'
+check 2 "$f" 'git show --pretty HEAD:.env'
+check 2 "$f" 'git -C ~/.aws diff /dev/null credentials'
+check 2 "$f" 'git grep -n -A 3 KEY .env'
+check 0 "$f" 'git grep -n -A 3 "\.env"'
+check 0 "$f" 'git -C "/tmp/My Project" diff --stat'
+
 narrow
 # Plain commands pass
 check 0 "$f" 'ls -la'
