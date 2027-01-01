@@ -7,6 +7,7 @@
 ## Where truth lives
 
 - `project/brief.md`: what the project is, who it is for, what it does not do, the beliefs it rests on. Where another file disagrees, the brief wins.
+- `project/path.md`: the nine stages from idea to publish, which one this project is at, and what it skipped on purpose.
 - `project/plan.md`: what is now, next and later, each item graded and with a done-when, plus the handoff note from the last session and the monthly spend.
 - `project/decisions.md`: the log of costly decisions, the open questions with their defaults, the deferred items.
 - `project/owner.md`: only what is blocked on {{OWNER}}, and where each account and secret lives.

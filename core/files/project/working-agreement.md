@@ -38,17 +38,17 @@ How {{PROJECT_NAME}} is run. Terms: [GLOSSARY.md](GLOSSARY.md).
 
 A grant of authority is written here with scope and date, because a chat grant is lost with the session: <who, date, scope>.
 
-## Models (list prices per million tokens as of Oct 2026, re-read when a model ships)
+## Models (list prices per million tokens as of Jan 2027, re-read when a model ships)
 
 | Job | Model | Effort | Input / output |
 |---|---|---|---|
-| Planning and orchestration | Opus 5.5 | medium, high for hard work | $4 / $20 |
-| Coding, and parallel or routine work | Sonnet 5.5 | medium | $2 / $10 |
-| Review, in a fresh context | Sonnet 5.5 | high | $2 / $10 |
+| Planning and orchestration | Opus 5.6 | medium, high for hard work | $4 / $20 |
+| Coding, and parallel or routine work | Sonnet 5.6 | medium | $2 / $10 |
+| Review, in a fresh context | Sonnet 5.6 | high | $2 / $10 |
 | Recon and checkable subtasks | Haiku 5.5 | medium | $0.10 / $0.50 |
-| Escalation: an owner ask, logged in [decisions.md](decisions.md) | Fable 5.1, when Opus at high effort falls short | high | $10 / $50 |
+| Escalation: an owner ask, logged in [decisions.md](decisions.md) | Fable 5.2, when Opus at high effort falls short | high | $8 / $40 |
 
-- Set `model` and `effort` in every agent definition.
+- Set `model` and `effort` in every agent definition, and name the model in every call to a built-in agent such as Explore. Without a name, Explore runs on the model of the session that called it.
 - A prompt for Opus carries no "verify" line, because it over-verifies. A prompt for Sonnet or Haiku carries one line requiring the real check to run, because they sometimes report done without it.
 - The Haiku price holds for prompts up to 100,000 tokens.
 

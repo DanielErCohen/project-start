@@ -61,3 +61,20 @@ Failures that produced a rule, and the installed file that holds each rule. A ru
 | A breach was handled with no record and no clock. | modules/privacy/files/project/incident.md |
 | A scale-to-zero command did not hold, and a bucket stayed live unbacked. | modules/shutdown/files/project/shutdown.md |
 | A stopped project was restarted by accident. | modules/shutdown/files/project/shutdown.md |
+| A kill line had no day in the calendar and was never read. | core/files/project/brief.md, tools/verify.sh |
+| A kill line was replaced before its read date. | core/files/project/brief.md |
+| The market figures were gathered after the build had begun. | modules/discovery/files/project/market.md |
+| A market number missed its bar and the build went on without a decision. | modules/discovery/files/project/market.md |
+| Many builds later, no one outside had tried the product. | modules/discovery/files/project/testers.md, START.md |
+| A store turned down the release because its testers had barely used the app. | modules/discovery/files/project/testers.md |
+| A choice approved on a drawing was taken back at the first tap. | modules/discovery/files/project/prototype.md |
+| The first looks ignored what users knew from the product they came from. | modules/design/files/project/looks.md |
+| Looks shown as color samples could not be judged. | modules/design/files/project/looks.md |
+| The same color was typed by hand hundreds of times beside its own token. | modules/design/files/scripts/check-colors.sh |
+| The site and the emails kept the old look after the app changed. | modules/design/files/.claude/rules/design-system.md |
+| The design document named a font the product did not use. | modules/design/files/.claude/rules/design-system.md |
+| Shared parts existed, and each screen built its own. | modules/design/files/.claude/rules/design-system.md, modules/design/files/scripts/check-gallery.sh |
+| A lapsed store account held up the first build. | modules/launch/files/project/launch.md |
+| The first store review came back with questions nobody had prepared for. | modules/launch/files/project/launch.md |
+| A build told its user about a sign-in that was not switched on. | modules/launch/files/project/launch.md |
+| The form of the product was recommended before anyone asked how often it is opened. | QUESTIONS.md |

@@ -24,6 +24,9 @@ jobs:
       - name: Guard hook test
         run: sh core/files/.claude/hooks/guard.test.sh
 
+      - name: Color, gallery and kill-line checks
+        run: sh tools/checks.test.sh
+
       - name: Install and verify smoke runs
         run: |
           set -eu
@@ -75,6 +78,8 @@ jobs:
           smoke solo-code solo --code
           smoke nocode-privacy solo --modules privacy,no-code
           smoke team-review human-review --code --modules review,team,live-product,privacy,experiments
+          smoke app-path solo --code --modules discovery,design,launch,walks,ui
+          smoke site-path human-review --code --modules discovery,design,launch,live-product,privacy,review
           smoke oss-builders human-review --code --modules review,open-source,builders
           # Two modules that ship the same file: the second is added under its own heading, with no copy beside it.
           smoke nocode-live solo --modules no-code,live-product

@@ -52,6 +52,12 @@ step typecheck "${TYPECHECK_CMD:-}"
 step test "${TEST_CMD:-}"
 step lint "${LINT_CMD:-}"
 step build "${BUILD_CMD:-}"
+# The design module's checks run by themselves once its files are here. They do not count as the project's own checks, so a
+# gate with no command filled in still fails below.
+commands=$ran
+[ ! -f scripts/check-colors.sh ] || step colors "sh scripts/check-colors.sh"
+[ ! -f scripts/check-gallery.sh ] || step gallery "sh scripts/check-gallery.sh"
+ran=$commands
 
 # Secrets: no env file other than the example, no key-shaped string added. The base is the remote default branch when
 # there is one (the unpushed commits), else, when committing on the default branch of a repo with no remote, the empty

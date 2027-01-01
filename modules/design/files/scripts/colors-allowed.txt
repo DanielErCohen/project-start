@@ -1,0 +1,2 @@
+# Files that may type a color, one per line: the path, a space, the reason.
+# A path that ends in / covers a folder. A line with no reason, or a file that no longer types a color, fails the check.

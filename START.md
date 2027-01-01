@@ -4,7 +4,7 @@ For the agent that was told to start a project from this folder. Read it fully, 
 
 ## Three duties
 
-1. **Challenge what you received.** That includes this template. Check each file against the project, and drop what does not fit. Model names, commands and tools here are dated October 2026: confirm them on this machine (`claude --version`, which must show 2.1.295 or later for the guard's `onFailure` setting; a dry run) before writing any into the project.
+1. **Challenge what you received.** That includes this template. Check each file against the project, and drop what does not fit. Model names, commands and tools here are dated January 2027: confirm them on this machine (`claude --version`, which must show 2.1.295 or later for the guard's `onFailure` setting and 2.1.354 or later for the models in the working agreement; a dry run) before writing any into the project.
 2. **Customize it with the owner.** Recon first, skip every question a file answers, then ask one at a time, each with a default and its reason in one clause. List the defaults you took.
 3. **Challenge the owner** on product, stack, scope, money and privacy where they apply: your assessment as a fact, the strongest counter, one recommendation. The heuristics sit inline in [QUESTIONS.md](QUESTIONS.md).
 
@@ -15,25 +15,26 @@ For the agent that was told to start a project from this folder. Read it fully, 
 
 ## Built-ins this flow uses
 
-Plan mode holds the proposal; without it, write nothing before a yes. Read-only subagents (Explore, or `model: haiku`) do recon. `/init` surfaces build and test commands. `/code-review` runs after the first code change; `/security-review` needs an `origin` remote, so it waits for the owner's yes to one. Commands only a person can type (`/model`, `/context`, `/doctor`, Shift+Tab) are batched into one request at Verify. Auto memory carries what Claude learns; add no notes system.
+Plan mode holds the proposal; without it, write nothing before a yes. Read-only subagents do recon, with `model: haiku` named in the call, Explore included: without it Explore runs on the session's own model. `/init` surfaces build and test commands. `/code-review` runs after the first code change; `/security-review` needs an `origin` remote, so it waits for the owner's yes to one. Commands only a person can type (`/model`, `/context`, `/doctor`, Shift+Tab) are batched into one request at Verify. Auto memory carries what Claude learns; add no notes system.
 
 ## Phases
 
 A phase starts after the previous exit is met.
 
-**1. Read.** This file and QUESTIONS.md. List `core/` and `modules/` by name; open a file when a phase needs it.
+**1. Read.** This file, QUESTIONS.md and `core/files/project/path.md`, the nine stages from idea to publish. List `core/` and `modules/` by name; open a file when a phase needs it.
 Exit: three lines on what the template holds and what you have not read.
 
 **2. Recon.** Find out what exists before asking. Look at the target folder and its siblings, anything the owner pasted (read it fully), manifests, scripts and CI for commands, the default branch and remote, whether the repo is public, existing CLAUDE.md, rules, hooks and settings, and the machine: system, shell, git and a working Python. In a cloud or phone session skip the machine checks and say so. Use read-only Haiku subagents, told to run the commands they cite and report only what they saw; check load-bearing findings yourself.
 Exit: a list with source and state (found, missing, unclear) per field.
 
-**3. Interview.** Map any pasted document onto the fields (see "Bring your own questionnaire"). Ask the "Default: none" fields first, one at a time, then field 11, so the remote question comes early. Park what the owner cannot answer yet: the default stays and the item goes to the open questions in `project/decisions.md`. Check dictated names, numbers and dates against recon. Stop when the remaining defaults are good enough.
-Exit: all 12 fields answered or defaulted, defaults listed.
+**3. Interview.** Map any pasted document onto the fields (see "Bring your own questionnaire"). Ask the "Default: none" fields first, one at a time, with fields 13 to 15 right after field 2, then field 11, so the remote question comes early. Park what the owner cannot answer yet: the default stays and the item goes to the open questions in `project/decisions.md`. Check dictated names, numbers and dates against recon. Stop when the remaining defaults are good enough.
+Exit: all 15 fields answered or defaulted, defaults listed.
 
 **4. Challenge.** Raise each red flag once, with the one fact that would settle it. When the owner overrules you with no new information on a decision that is theirs, log it in `project/decisions.md` and go on. Settle the merge mode (default `solo`: push on the default branch, no pull requests) and the decision rights.
 Exit: every flag raised once, overruling logged, merge mode agreed.
 
 **5. Propose.** Stay in plan mode. One screen, bottom line first:
+- where the project stands on the path: the profile, the stages already done with their evidence, the ones skipped and why;
 - modules chosen and the field that triggered each;
 - defaults taken;
 - what is left out and why;
@@ -46,7 +47,7 @@ Exit: a yes, or a yes with changes (show only changes).
 - do the manual steps the installer printed for each module;
 - set the working agreement's permission mode and sandbox row from field 11 (auto mode or approval prompts, sandbox on or off);
 - rewrite every `> ADAPT:` passage and delete the callout;
-- fill the `project/` files from the answers, with the models table dated;
+- fill the `project/` files from the answers, with the models table dated and every stage in `project/path.md` marked;
 - delete any section that does not fit.
 
 Commit locally with `git add <paths>` and `git commit`, never `-a`. Create no remote and push nothing without a yes.
@@ -62,8 +63,8 @@ Exit: every file is on disk and committed.
 It also lists every broken link, leftover token, contradiction and gap. Fix them, then stop: one cold read, one fix round.
 Exit: verify passes, the owner's output shows no conflict and the five answers match.
 
-**8. First step.** Take the riskiest belief in `project/brief.md`. A learning project has one review date and no kill line. If it is demand or behavior (will people use it, pay, come back), test it first with a prototype, a concierge run (you do the work by hand for a few people) or interviews. If the risk is technical, build the smallest path from input to output on the real target with the check green. Write the kill line before the test, confirm its data exists, and put a spend line, model cost included, on the plan item. Ask one scope question with a default.
-Exit: the first item in `project/plan.md` has a done-when and a kill line (or the review date).
+**8. First step.** Start at the first open stage in `project/path.md`. For a public or paid product with nobody in `project/testers.md`, finding testers comes first. Then take the riskiest belief in `project/brief.md`. A private or learning project has one review date and no kill line. If it is demand or behavior (will people use it, pay, come back), test it first with a prototype, a concierge run (you do the work by hand for a few people) or interviews. If the risk is technical, build the smallest path from input to output on the real target with the check green. Write the kill line before the test, confirm its data exists, and put a spend line, model cost included, on the plan item. Ask one scope question with a default.
+Exit: the first item in `project/plan.md` has a done-when and a kill line with a day in the calendar (or the review date).
 
 **9. Report.** One screen:
 - what is installed, which modules, the state;

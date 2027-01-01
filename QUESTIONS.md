@@ -1,6 +1,6 @@
 # Questions
 
-Twelve fields every project answers, filled from recon, a pasted document, chat answers or defaults. Ask one field at a time, in plain words, skipping any answered. A default is used when the owner says "ok"; "Default: none" means ask and wait.
+Fifteen fields every project answers, filled from recon, a pasted document, chat answers or defaults. Ask one field at a time, in plain words, skipping any answered. A default is used when the owner says "ok"; "Default: none" means ask and wait. Fields 13 to 15 are asked right after field 2, because they decide how much of the rest applies.
 
 ## Core fields
 
@@ -28,8 +28,8 @@ Twelve fields every project answers, filled from recon, a pasted document, chat 
 **4. What would make you stop**
 - Ask: What result, by what date, would make you stop or change direction?
 - Why: a line written before the test cannot bend to the result.
-- Default: the agent drafts a line per belief from the owner's need: a number, a read date and a decision per outcome, such as "fewer than 3 of 10 return in week 4: stop". Never derive it from a past best score. A learning project gets one review date instead of kill lines.
-- Challenge: a criterion that cannot fail is not one. Check the test's data exists first. "Not measured" never passes. A failed line forces stop, pivot or rescope, never a new metric.
+- Default: the agent drafts a line per belief from the owner's need: a number, a read date in the calendar and a decision per outcome, such as "fewer than 3 of 10 return in week 4: stop". Never derive it from a past best score. A private or learning project gets one review date instead of kill lines.
+- Challenge: a criterion that cannot fail is not one. Check the test's data exists first. "Not measured" never passes. A failed line forces stop, pivot or rescope, never a new metric. "After launch" is no date: put a day, and keep the line until that day.
 - Fills: `project/brief.md`, `project/decisions.md`.
 
 **5. Time and money per month**
@@ -42,13 +42,13 @@ Twelve fields every project answers, filled from recon, a pasted document, chat 
 **6. Code or no code, and the stack known**
 - Ask: Does this involve code? Which languages and tools do you know or want to learn? Does the product itself call a language model while it runs?
 - Why: decides the code files and the check commands.
-- Default: code when there are screens, an API or a command; the owner's stack, else the most documented choice; no model call in v1.
+- Default: code when there are screens, an API or a command; the owner's stack, else the default stack in [PRINCIPLES.md](PRINCIPLES.md), else the most documented choice; no model call in v1.
 - Challenge: sound means boring, known to its maintainer and cheap to leave; ask who fixes it in a year. Red flags: a framework chosen for interest, several data stores before the first user, custom sign-in, in-house billing, a model doing what code can compute. "It scales" needs a number; "the API allows it" needs one real call before the plan depends on it.
 - Fills: `{{INSTALL_CMD}}`, `{{TYPECHECK_CMD}}`, `{{TEST_CMD}}`, `{{LINT_CMD}}`, `{{BUILD_CMD}}` (from manifests, empty until code exists), `CLAUDE.md`.
 
 **7. Where it runs**
-- Ask: Where do people reach it: browser, phone app, terminal, desktop, an API, a document, nothing yet?
-- Why: names the real target.
+- Ask: Where do people reach it, and how often in a day or week: browser, phone app, terminal, desktop, an API, a document, nothing yet?
+- Why: names the real target. Ask it before recommending a form: how often it is opened can turn a web page into a phone app.
 - Default: infer from field 1: a browser for screens, a service for an API, a terminal for a tool, documents for no code.
 - Challenge: a phone app adds store accounts, review times and device tests; ask whether a web version proves the belief first.
 - Fills: `CLAUDE.md`, `project/plan.md`.
@@ -88,6 +88,27 @@ Twelve fields every project answers, filled from recon, a pasted document, chat 
 - Challenge: a public code repo never tracks `project/`; a private second repo holds it, as when a partner owns the code repo. `/security-review` needs an `origin` remote, so it waits for the yes.
 - Fills: `{{DEFAULT_BRANCH}}`, `project/working-agreement.md`.
 
+**13. Private, public or paid**
+- Ask: Who will use it: only you or someone you know, strangers for free, or strangers who pay?
+- Why: sets which stages of `project/path.md` are skipped, so a private tool runs no market study.
+- Default: read it from fields 1 and 2, and say what you read. A later answer that contradicts it, such as a price, reopens it.
+- Challenge: "private for now" with strangers planned is public. Accounts, legal pages and testers take weeks, so they start early.
+- Fills: `project/path.md`.
+
+**14. What it replaces**
+- Ask: Which product, tool or habit does this replace, and which ones do its users like using?
+- Why: users bring the marks, colors and order they already know. A look or a flow that ignores them is redone.
+- Default: none when people see or use screens. Otherwise "a habit, not a product", and name the habit.
+- Challenge: "nothing like it exists": ask what people do on the day the problem happens.
+- Fills: `project/market.md` and `project/looks.md` where installed, else `project/brief.md`.
+
+**15. Who will try the first build**
+- Ask: Who has said yes to trying the first build, how many are they, and how do you reach them?
+- Why: testers found after the build come too late to change it, and a store can ask for weeks of testing first.
+- Default: none for public or paid. For private, the one user.
+- Challenge: "my friends will" is a belief until they say yes. With nobody, finding them is the first item in the plan, before code.
+- Fills: `project/testers.md` where installed, else `project/brief.md`; `project/plan.md`.
+
 ## Module triggers
 
 Install a module when the answers match.
@@ -95,6 +116,9 @@ Install a module when the answers match.
 | Module | Install when |
 |---|---|
 | `code` | Field 6 is code (`--code`). |
+| `discovery` | Field 13 is public or paid. |
+| `design` | Field 7 has screens of the product's own. A private product keeps it small: one look study, and the color check. |
+| `launch` | Field 13 is public or paid, or the product goes into an app store. |
 | `sprints` | Several pieces of work run in parallel and field 5 shows 8 or more hours a week. |
 | `review` | Someone other than the owner uses the code, or the mode is `orchestrator` or `human-review`. |
 | `walks` | Field 7 names something a person sees, calls or reads, and v1 has users besides the owner. |
@@ -111,7 +135,7 @@ Install a module when the answers match.
 
 ## Bring your own questionnaire
 
-The owner may paste a PRD, notes, a form or a client brief. Map it onto the 12 fields:
+The owner may paste a PRD, notes, a form or a client brief. Map it onto the 15 fields:
 
 1. Read it fully. Mark each field found, partial or missing, quoting the line.
 2. Treat it as a claim: evidence stays "none yet" until it shows a dated act (a payment, a signed order, a complaint).
@@ -120,4 +144,4 @@ The owner may paste a PRD, notes, a form or a client brief. Map it onto the 12 f
 5. Content that fits no field goes into the matching project file, or the open questions in `project/decisions.md`.
 6. If the owner wants their form used as the interview, ask its questions in its order and map each answer onto the fields, then ask only the fields it left open.
 
-"Use defaults" covers every field except "Default: none" (1, 2, 5 and, with users or clients, 8). Ask those first.
+"Use defaults" covers every field except "Default: none" (1, 2, 5, with screens 14, for public or paid 15 and, with users or clients, 8). Ask those first.

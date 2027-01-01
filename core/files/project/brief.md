@@ -36,7 +36,7 @@ The definition every other file serves. Where another file disagrees, this one w
 
 ## Kill lines
 
-*The few measures that decide whether the project continues. Write each measure from the need it serves. Check that its data exists before the test starts: a measure that cannot be read is "not measured" and does not count as passing. A failed line triggers one of three decisions: stop, pivot or rescope.*
+*The few measures that decide whether the project continues. Write each measure from the need it serves. Check that its data exists before the test starts: a measure that cannot be read is "not measured" and does not count as passing. A failed line triggers one of three decisions: stop, pivot or rescope. The read date is a day in the calendar, such as 2027-03-01: a line that waits for "after launch" is never read. It is not replaced before that day. A private or learning project writes one dated review here in place of the table.*
 
 | Measure | Threshold | Source | Read date | If it passes | If it fails |
 |---|---|---|---|---|---|

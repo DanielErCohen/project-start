@@ -5,7 +5,8 @@
 # Runs mechanical checks over the files listed in DIR/project/.installed and
 # prints PASS, FAIL, SKIP or NOTE per check: leftover tokens, ADAPT callouts and
 # <placeholders>, paths, keys, links, shell syntax, the hook test, JSON, the
-# push flag and the git rule against the recorded merge mode, and the Append
+# push flag and the git rule against the recorded merge mode, a calendar date on
+# every kill line, and the Append
 # lines of each installed module (a line changed or removed on purpose is only a
 # NOTE). Exit code 1 when any check fails.
 # POSIX sh, no network. Works with GNU and BSD tools and Git Bash.
@@ -172,6 +173,56 @@ if grep -qx '.claude/rules/git.md' "$TMP/present"; then
   fi
 else
   skip "git rule matches the merge mode" "no .claude/rules/git.md installed"
+fi
+
+# Every kill line in the brief has a read date that is a day in the calendar. A section without a table (a private or
+# learning project) needs one dated review. Rows that still hold placeholders are left to the placeholder check.
+if grep -qx 'project/brief.md' "$TMP/present"; then
+  TODAY=$(date +%Y-%m-%d)
+  tr -d '\r' <project/brief.md | awk -v today="$TODAY" '
+    function day(s) { return match(s, /20[0-9][0-9]-[01][0-9]-[0-3][0-9]/) ? substr(s, RSTART, RLENGTH) : "" }
+    /^## / { p = ($0 ~ /^## +(Kill lines|Review)/); if (p) seen = 1; next }
+    !p { next }
+    # The first row of a table is its heading, and names the column that holds the date.
+    !/^\|/ { table = 0 }
+    /^\|/ {
+      cells = $0; gsub(/\\\|/, " ", cells); n = split(cells, c, "|")
+      if (!table) {
+        table = 1; col = 0
+        for (i = 1; i <= n; i++) if (tolower(c[i]) ~ /read date/) col = i
+        next
+      }
+      if ($0 ~ /^\|[-:| \t]+$/) next
+      if ($0 ~ /<[A-Za-z]/ || $0 ~ /YYYY-MM-DD/) { raw = 1; next }
+      rows++
+      d = day(col ? c[col] : $0)
+      if (d == "") { undated++; line[undated] = $0 } else if (d <= today) print "DUE " $0
+      next
+    }
+    /^\*.*\*$/ { next }
+    # A sentence with a day counts only where no table does: the dated review of a private or learning project.
+    day($0) > review { review = day($0); said = $0 }
+    END {
+      if (raw && !rows) { print "RAW"; exit }
+      if (!seen) { print "BAD project/brief.md has no Kill lines or Review section"; exit }
+      if (!rows) {
+        if (review == "") print "BAD no kill line and no dated review in project/brief.md"
+        else if (review <= today) print "DUE " said
+        exit
+      }
+      for (i = 1; i <= undated; i++) print "BAD no day in the calendar: " line[i]
+    }
+  ' >"$TMP/kill"
+  if grep -q '^RAW' "$TMP/kill"; then
+    skip "every kill line has a read date" "project/brief.md is not filled yet"
+  else
+    sed -n 's/^BAD //p' "$TMP/kill" >"$TMP/out"
+    report "every kill line has a read date" "$TMP/out"
+    sed -n 's/^DUE //p' "$TMP/kill" >"$TMP/out"
+    note "no kill line is waiting to be read" "a read date has come: read the line and log the decision" "$TMP/out"
+  fi
+else
+  skip "every kill line has a read date" "project/brief.md not installed"
 fi
 
 # Every ## Append line of each installed module is present.
